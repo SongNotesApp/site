@@ -13,4 +13,8 @@ const weirdnetSiteUrl = 'https://net.weirdbrains.com';
 const taurUrl = 'https://pkg.taur.weirdbrains.com';
 
 /// The release every download link points at.
-const releaseVersion = '1.1.0';
+const releaseVersion = '1.3.0';
+
+/// Apps whose macOS .dmg and .zip on the release are Developer ID signed and notarized. Only these get macOS download links;
+/// the others show a short note until Apple finishes notarizing. Add an id here once its files are on the release.
+const macosNotarized = <String>{};

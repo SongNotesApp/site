@@ -142,10 +142,13 @@ class Home extends StatelessComponent {
       _dl(app.windowsExe, 'Standalone .exe'),
     ]),
     p(classes: 'group-label', [_text('macOS (Apple Silicon)')]),
-    div(classes: 'dls', [
-      _dl(app.macDmg, 'macOS .dmg'),
-      _dl(app.macZip, 'macOS .zip'),
-    ]),
+    if (macosNotarized.contains(app.id))
+      div(classes: 'dls', [
+        _dl(app.macDmg, 'macOS .dmg'),
+        _dl(app.macZip, 'macOS .zip'),
+      ])
+    else
+      p(classes: 'cmds', [_text('macOS build coming soon (awaiting Apple notarization).')]),
     if (app.android) ...[
       p(classes: 'group-label', [_text('Android')]),
       div(classes: 'dls', [
@@ -167,12 +170,11 @@ class Home extends StatelessComponent {
         'Free to use. Every file is checksummed in SHA256SUMS, and each Linux package and archive has a gpg signature.',
       ),
       div(classes: 'notice', [
-        h3([_text('Windows and macOS: the first launch asks for a click')]),
+        h3([_text('Windows: the first launch asks for a click')]),
         p([
           _text(
-            'The Windows programs and macOS apps are not code-signed or notarized yet. '
-            'On Windows, SmartScreen asks the first time: choose More info, then Run anyway. '
-            'On macOS, Gatekeeper asks the first time: right-click the app, choose Open, then Open again.',
+            'The Windows programs are not code-signed yet: SmartScreen asks the first time, so choose More info, then Run anyway. '
+            'macOS apps are signed with a Developer ID and notarized by Apple, so they open like any other app.',
           ),
         ]),
       ]),
