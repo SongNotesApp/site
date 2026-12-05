@@ -13,4 +13,4 @@ const weirdnetSiteUrl = 'https://net.weirdbrains.com';
 const taurUrl = 'https://pkg.taur.weirdbrains.com';
 
 /// The release every download link points at.
-const releaseVersion = '1.0.1';
+const releaseVersion = '1.1.0';
