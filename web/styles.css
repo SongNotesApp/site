@@ -153,3 +153,10 @@ h3 { font-size: 1.35rem; margin: 0; line-height: 1.25; }
   .hero { padding-block: 3.5rem 2.5rem; }
   .section { padding-block: 3rem; }
 }
+
+/* what is new in the release, under an app */
+.new-shots { grid-column: 1 / -1; order: 3; }
+.new-shots h4 { margin: 0 0 0.8rem; color: var(--yellow); font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.new-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
+.shot.new figcaption { padding: 0.6rem 0.8rem; color: var(--dim); font-size: 0.9rem; }
+.shot.new.strip { grid-column: 1 / -1; }

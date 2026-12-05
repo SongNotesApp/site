@@ -24,6 +24,7 @@ class App {
     required this.desktop,
     required this.phone,
     required this.android,
+    this.newShots = const [],
   });
 
   /// Anchor and file prefix: `drummachine`.
@@ -41,6 +42,9 @@ class App {
   final List<Shot> desktop;
   final List<Shot> phone;
   final bool android;
+
+  /// What is new in v[releaseVersion], shown under the app with captions (the alt text).
+  final List<Shot> newShots;
 
   String get repoUrl => '$orgUrl/$repo';
   String get releaseUrl => '$repoUrl/releases/tag/v$releaseVersion';
@@ -87,16 +91,18 @@ const apps = <App>[
     desktop: [
       Shot('drummachine-desktop-1.png', 'The drum machine desktop app with a pad pressed and a loop playing', 1100, 830),
       Shot('drummachine-desktop-2.png', 'The drum machine desktop app after recording a pass', 1100, 830),
-      Shot('drummachine-backing.png', 'The drum machine playing a WAV backing track under the arrangement, with the tempo it found', 1100, 1100),
-      Shot('drummachine-tempo.png', 'The tempo notice after loading a WAV: 128 BPM, editable, with a button back to the old tempo', 1100, 1100),
-      Shot('drummachine-loop-backing.png', 'The loop strip playing with the backing track running on from bar 5', 1100, 1100),
-      Shot('drummachine-scroll.png', 'A small window with 24 pads: the pad columns and the loop strip rows scrolled, with their scrollbars', 900, 640),
-      Shot('drummachine-version.png', 'The version next to the title: v1.1.0 and its build; hover it for About', 1100, 40),
     ],
     phone: [
       Shot('drummachine-phone-1.png', 'The drum machine on a phone: transport, pads and the loop grid', 540, 1200),
     ],
     android: true,
+    newShots: [
+      Shot('drummachine-backing.png', 'A WAV backing track under the arrangement, in step with play and the playhead', 1100, 1100),
+      Shot('drummachine-tempo.png', 'The tempo found in an imported WAV, in a notice you can edit or undo', 1100, 1100),
+      Shot('drummachine-loop-backing.png', 'The loop strip playing over the backing track, running on from bar 5', 1100, 1100),
+      Shot('drummachine-scroll.png', 'A small window with 24 pads: pads and loop strip rows scroll both ways', 900, 640),
+      Shot('drummachine-version.png', 'The version and build next to the title; hover it for About', 1100, 40),
+    ],
   ),
   App(
     id: 'controller',

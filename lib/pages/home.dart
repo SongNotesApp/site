@@ -101,6 +101,17 @@ class Home extends StatelessComponent {
           for (final s in app.phone) _shot(s, kind: 'phone'),
         ]),
     ]),
+    if (app.newShots.isNotEmpty)
+      div(classes: 'new-shots', [
+        h4([_text('New in $releaseVersion')]),
+        div(classes: 'new-grid', [
+          for (final s in app.newShots)
+            figure(classes: 'shot new${s.height < 100 ? ' strip' : ''}', [
+              img(src: '/images/shots/${s.file}', alt: s.alt, width: s.width, height: s.height, attributes: {'loading': 'lazy'}),
+              figcaption([_text(s.alt)]),
+            ]),
+        ]),
+      ]),
   ]);
 
   Component _dl(String href, String label) => a(href: href, classes: 'dl', [_text(label)]);
