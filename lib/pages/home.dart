@@ -87,8 +87,17 @@ class Home extends StatelessComponent {
       ul(classes: 'features', [
         for (final f in app.features) li([_text(f)]),
       ]),
+      div(classes: 'whats-new', [
+        h4([_text('New in $releaseVersion')]),
+        ul(classes: 'features', [
+          for (final w in app.whatsNew) li([_text(w)]),
+        ]),
+      ]),
       p(classes: 'platforms', [
-        _text(app.android ? 'Linux, Windows, macOS (Apple Silicon) and Android. ' : 'Linux, Windows and macOS (Apple Silicon). '),
+        _text(
+          '${app.android ? 'Linux, Windows, macOS (Apple Silicon) and Android' : 'Linux, Windows and macOS (Apple Silicon)'}'
+          '${app.ios ? (app.iosUrl != null ? ', and iPhone' : '; the iPhone build is with Apple') : ''}. ',
+        ),
         a(href: '#dl-${app.id}', [_text('Download')]),
         _text(' · '),
         _ext(app.repoUrl, 'Source on GitHub'),
@@ -103,12 +112,12 @@ class Home extends StatelessComponent {
     ]),
     if (app.newShots.isNotEmpty)
       div(classes: 'new-shots', [
-        h4([_text('New in $releaseVersion')]),
+        h4([_text('Recently added')]),
         div(classes: 'new-grid', [
           for (final s in app.newShots)
             figure(classes: 'shot new${s.height < 100 ? ' strip' : ''}', [
               img(src: '/images/shots/${s.file}', alt: s.alt, width: s.width, height: s.height, attributes: {'loading': 'lazy'}),
-              figcaption([_text(s.alt)]),
+              figcaption([_text(s.since.isEmpty ? s.alt : '${s.since}: ${s.alt}')]),
             ]),
         ]),
       ]),
@@ -142,13 +151,10 @@ class Home extends StatelessComponent {
       _dl(app.windowsExe, 'Standalone .exe'),
     ]),
     p(classes: 'group-label', [_text('macOS (Apple Silicon)')]),
-    if (macosNotarized.contains(app.id))
-      div(classes: 'dls', [
-        _dl(app.macDmg, 'macOS .dmg'),
-        _dl(app.macZip, 'macOS .zip'),
-      ])
-    else
-      p(classes: 'cmds', [_text('macOS build coming soon (awaiting Apple notarization).')]),
+    div(classes: 'dls', [
+      _dl(app.macDmg, 'macOS .dmg'),
+      _dl(app.macZip, 'macOS .zip'),
+    ]),
     if (app.android) ...[
       p(classes: 'group-label', [_text('Android')]),
       div(classes: 'dls', [
@@ -156,10 +162,19 @@ class Home extends StatelessComponent {
         _dl(app.apkX64, 'Emulators .apk (x86_64)'),
       ]),
     ],
+    if (app.ios) ...[
+      p(classes: 'group-label', [_text('iPhone (iOS)')]),
+      if (app.iosUrl case final url?)
+        div(classes: 'dls', [_dl(url, 'iPhone')])
+      else
+        p(classes: 'cmds', [_text(iosStatus)]),
+    ],
     p(classes: 'card-foot', [
       _ext(app.releaseUrl, 'Release notes and all files'),
       _text(' · '),
       _ext(app.sums, 'SHA256SUMS'),
+      _text(' · '),
+      _ext(app.sumsSig, 'SHA256SUMS.sig'),
     ]),
   ]);
 
@@ -167,7 +182,7 @@ class Home extends StatelessComponent {
     div(classes: 'wrap', [
       _head(
         'Download $releaseVersion',
-        'Free to use. Every file is checksummed in SHA256SUMS, and each Linux package and archive has a gpg signature.',
+        'Free to use. Every file is listed in SHA256SUMS and has a detached gpg signature (.sig), and SHA256SUMS is signed too.',
       ),
       div(classes: 'notice', [
         h3([_text('Windows: the first launch asks for a click')]),
@@ -184,6 +199,9 @@ class Home extends StatelessComponent {
         _text('Linux packages come in two forms: the full package with the desktop entry and icons, and a '),
         code([_text('-standalone')]),
         _text(' package with only the binary; the release page lists both.'),
+        _text(' The gpg signatures are made with the key '),
+        code([_text(signingKey)]),
+        _text('. iPhone builds come through Apple, not GitHub.'),
       ]),
     ]),
   ]);

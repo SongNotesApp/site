@@ -15,6 +15,9 @@ const taurUrl = 'https://pkg.taur.weirdbrains.com';
 /// The release every download link points at.
 const releaseVersion = '1.3.0';
 
-/// Apps whose macOS .dmg and .zip on the release are Developer ID signed and notarized. Only these get macOS download links;
-/// the others show a short note until Apple finishes notarizing. Add an id here once its files are on the release.
-const macosNotarized = <String>{'controller', 'drummachine', 'monitor', 'collab'};
+/// Fingerprint of the gpg key that signs every release file and SHA256SUMS.
+const signingKey = 'E05FF9A93D096A3B2EC58E59EBB13A175E6D2B42';
+
+/// Where the iPhone builds stand with Apple, shown on the cards of apps with [App.ios] and no [App.iosUrl]. Only a real
+/// App Store or public TestFlight link goes in [App.iosUrl]; until one exists the card shows this line instead.
+const iosStatus = 'Version $releaseVersion is uploaded to Apple and not yet on the App Store or a public TestFlight.';

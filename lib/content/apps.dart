@@ -4,12 +4,15 @@ library;
 import '../site.dart';
 
 class Shot {
-  const Shot(this.file, this.alt, this.width, this.height);
+  const Shot(this.file, this.alt, this.width, this.height, {this.since = ''});
 
   final String file;
   final String alt;
   final int width;
   final int height;
+
+  /// The release that added what the shot shows (`1.2.0`); empty for the main shots.
+  final String since;
 }
 
 class App {
@@ -24,6 +27,9 @@ class App {
     required this.desktop,
     required this.phone,
     required this.android,
+    required this.whatsNew,
+    this.ios = false,
+    this.iosUrl,
     this.newShots = const [],
   });
 
@@ -43,7 +49,16 @@ class App {
   final List<Shot> phone;
   final bool android;
 
-  /// What is new in v[releaseVersion], shown under the app with captions (the alt text).
+  /// The phone app also has an iPhone build (shipped through Apple, not GitHub).
+  final bool ios;
+
+  /// A real App Store or public TestFlight link, once Apple publishes one. Null: the card shows [iosStatus].
+  final String? iosUrl;
+
+  /// What changed in v[releaseVersion], from the app's CHANGELOG.
+  final List<String> whatsNew;
+
+  /// Shots of recent additions, captioned with the alt text and the release that added them.
   final List<Shot> newShots;
 
   String get repoUrl => '$orgUrl/$repo';
@@ -63,6 +78,7 @@ class App {
   String get apkArm64 => _asset('$repo-$releaseVersion-android-arm64-v8a.apk');
   String get apkX64 => _asset('$repo-$releaseVersion-android-x86_64.apk');
   String get sums => _asset('SHA256SUMS');
+  String get sumsSig => _asset('SHA256SUMS.sig');
   String get tarPackage => '$package-bin';
   String get nixCommand => 'nix run github:SongNotesApp/$repo';
 }
@@ -100,10 +116,16 @@ const apps = <App>[
       Shot('drummachine-phone-1.png', 'The drum machine on a phone: transport, pads and the loop grid', 540, 1200),
     ],
     android: true,
+    ios: true,
+    whatsNew: [
+      'Open and save a project as one .songnotes file: on the phone through the system file picker, on the desktop with Open, Save as and More, so a beat moves between devices',
+      'Desktop: Save as (Ctrl+Shift+S), Open asks before replacing unsaved changes, and the Linux packages let file managers open .songnotes files in the app',
+      'Android: the release apk no longer crashes at launch',
+    ],
     newShots: [
-      Shot('drummachine-files.png', 'Open, Save, Save as and Export WAV in the header, and More with Open folder and Save .songnotes', 880, 712),
-      Shot('drummachine-loop-range.png', 'A loop range on the arrangement from bar 1 + 3/16 to bar 5, on a 1/16 grid', 1100, 890),
-      Shot('drummachine-compare.png', 'Loop strip Compare: Loop 1 shown as a ghost under the strip being edited', 1100, 890),
+      Shot('drummachine-files.png', 'Open, Save, Save as and Export WAV in the header, and More with Open folder and Save .songnotes', 880, 712, since: '1.3.0'),
+      Shot('drummachine-loop-range.png', 'A loop range on the arrangement from bar 1 + 3/16 to bar 5, on a 1/16 grid', 1100, 890, since: '1.2.0'),
+      Shot('drummachine-compare.png', 'Loop strip Compare: Loop 1 shown as a ghost under the strip being edited', 1100, 890, since: '1.2.0'),
     ],
   ),
   App(
@@ -127,6 +149,7 @@ const apps = <App>[
     ],
     phone: [],
     android: false,
+    whatsNew: _inStep,
   ),
   App(
     id: 'monitor',
@@ -149,6 +172,7 @@ const apps = <App>[
     ],
     phone: [],
     android: false,
+    whatsNew: _inStep,
   ),
   App(
     id: 'collab',
@@ -175,5 +199,10 @@ const apps = <App>[
       Shot('collab-phone-2.png', 'Collab on a phone: a direct message', 540, 1200),
     ],
     android: true,
+    ios: true,
+    whatsNew: _inStep,
   ),
 ];
+
+/// The [App.whatsNew] of an app with no changes of its own in v[releaseVersion].
+const _inStep = ['No changes in this app: released in step with the other SongNotes apps'];

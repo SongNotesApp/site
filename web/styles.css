@@ -157,6 +157,7 @@ h3 { font-size: 1.35rem; margin: 0; line-height: 1.25; }
 /* what is new in the release, under an app */
 .new-shots { grid-column: 1 / -1; order: 3; }
 .new-shots h4 { margin: 0 0 0.8rem; color: var(--yellow); font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.whats-new h4 { margin: 1.2rem 0 0.4rem; color: var(--yellow); font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .new-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
 .shot.new figcaption { padding: 0.6rem 0.8rem; color: var(--dim); font-size: 0.9rem; }
 .shot.new.strip { grid-column: 1 / -1; }
