@@ -31,7 +31,11 @@ class App {
     this.ios = false,
     this.iosUrl,
     this.newShots = const [],
+    this.version = releaseVersion,
   });
+
+  /// The release this app's download links point at (`1.4.0`).
+  final String version;
 
   /// Anchor and file prefix: `drummachine`.
   final String id;
@@ -55,28 +59,28 @@ class App {
   /// A real App Store or public TestFlight link, once Apple publishes one. Null: the card shows [iosStatus].
   final String? iosUrl;
 
-  /// What changed in v[releaseVersion], from the app's CHANGELOG.
+  /// What changed in v[version], from the app's CHANGELOG.
   final List<String> whatsNew;
 
   /// Shots of recent additions, captioned with the alt text and the release that added them.
   final List<Shot> newShots;
 
   String get repoUrl => '$orgUrl/$repo';
-  String get releaseUrl => '$repoUrl/releases/tag/v$releaseVersion';
+  String get releaseUrl => '$repoUrl/releases/tag/v$version';
   String get iconUrl => '/images/$id-icon.svg';
 
-  String _asset(String file) => '$repoUrl/releases/download/v$releaseVersion/$file';
+  String _asset(String file) => '$repoUrl/releases/download/v$version/$file';
 
-  String get deb => _asset('${package}_$releaseVersion-1_amd64.deb');
-  String get rpm => _asset('$package-$releaseVersion-1.x86_64.rpm');
-  String get arch => _asset('$package-$releaseVersion-1-x86_64.pkg.tar.zst');
-  String get archive => _asset('$repo-$releaseVersion-x86_64-unknown-linux-gnu.tar.gz');
-  String get windowsZip => _asset('$repo-$releaseVersion-x86_64-pc-windows-msvc.zip');
-  String get windowsExe => _asset('$repo-$releaseVersion-x86_64-pc-windows-msvc.exe');
-  String get macDmg => _asset('$repo-$releaseVersion-aarch64-apple-darwin.dmg');
-  String get macZip => _asset('$repo-$releaseVersion-aarch64-apple-darwin.zip');
-  String get apkArm64 => _asset('$repo-$releaseVersion-android-arm64-v8a.apk');
-  String get apkX64 => _asset('$repo-$releaseVersion-android-x86_64.apk');
+  String get deb => _asset('${package}_$version-1_amd64.deb');
+  String get rpm => _asset('$package-$version-1.x86_64.rpm');
+  String get arch => _asset('$package-$version-1-x86_64.pkg.tar.zst');
+  String get archive => _asset('$repo-$version-x86_64-unknown-linux-gnu.tar.gz');
+  String get windowsZip => _asset('$repo-$version-x86_64-pc-windows-msvc.zip');
+  String get windowsExe => _asset('$repo-$version-x86_64-pc-windows-msvc.exe');
+  String get macDmg => _asset('$repo-$version-aarch64-apple-darwin.dmg');
+  String get macZip => _asset('$repo-$version-aarch64-apple-darwin.zip');
+  String get apkArm64 => _asset('$repo-$version-android-arm64-v8a.apk');
+  String get apkX64 => _asset('$repo-$version-android-x86_64.apk');
   String get sums => _asset('SHA256SUMS');
   String get sumsSig => _asset('SHA256SUMS.sig');
   String get tarPackage => '$package-bin';
@@ -104,6 +108,8 @@ const apps = <App>[
       'Loop any range of the arrangement or the song, seamlessly and with the backing track, down to a fraction of a bar',
       'An arrangement grid finer than a bar (Steps per bar), lane zoom, and clip edges you drag to repeat a clip',
       'Compare another saved loop over the loop strip, as a ghost or its own strip',
+      'Move, save and delete sections of bars, and save part of a loop as a shorter loop down to one 1/64 step',
+      'A 1/64 grid, arrangement zoom up to 64×, and an arrangement that ends exactly at its last clip',
       'Open and save projects as one .songnotes file, on the phone through the system file picker and on the desktop with Open, Save as and More, so a beat made on one device opens on the other',
       'Export to WAV, FLAC, MP3 and Opus',
       'Share or join a live session by link; follow a collab session and duck the music for talkback',
@@ -117,10 +123,13 @@ const apps = <App>[
     ],
     android: true,
     ios: true,
+    version: '1.4.0',
     whatsNew: [
-      'Open and save a project as one .songnotes file: on the phone through the system file picker, on the desktop with Open, Save as and More, so a beat moves between devices',
-      'Desktop: Save as (Ctrl+Shift+S), Open asks before replacing unsaved changes, and the Linux packages let file managers open .songnotes files in the app',
-      'Android: the release apk no longer crashes at launch',
+      'Pick a section of bars over the loop strip and move it, save it to the loop bank or delete it; a duplicated bar goes on the end',
+      'Save part of a loop as a shorter loop, down to a single 1/64 step, and a 1/64 grid in Snap, Steps per bar and the arrangement',
+      'The arrangement plays, loops and exports to the exact end of its last clip, and new clips go right after the last one',
+      'Zoom the arrangement up to 64× (buttons or Ctrl/Cmd+wheel on the desktop, spread and pinch on the phone)',
+      'Phone: a loop range on the arrangement, a Grid menu, and clip moves that snap down to 1/64',
     ],
     newShots: [
       Shot('drummachine-files.png', 'Open, Save, Save as and Export WAV in the header, and More with Open folder and Save .songnotes', 880, 712, since: '1.3.0'),

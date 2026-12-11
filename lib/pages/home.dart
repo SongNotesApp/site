@@ -42,7 +42,7 @@ class Home extends StatelessComponent {
       ),
     ]),
     div(classes: 'actions', [
-      a(href: '#downloads', classes: 'button solid', [_text('Download $releaseVersion')]),
+      a(href: '#downloads', classes: 'button solid', [_text('Download')]),
       a(href: '#apps', classes: 'button b2', [_text('See the apps')]),
       _ext(orgUrl, 'GitHub', classes: 'button b3'),
     ]),
@@ -88,7 +88,7 @@ class Home extends StatelessComponent {
         for (final f in app.features) li([_text(f)]),
       ]),
       div(classes: 'whats-new', [
-        h4([_text('New in $releaseVersion')]),
+        h4([_text('New in ${app.version}')]),
         ul(classes: 'features', [
           for (final w in app.whatsNew) li([_text(w)]),
         ]),
@@ -128,7 +128,7 @@ class Home extends StatelessComponent {
   Component _downloadCard(App app) => div(id: 'dl-${app.id}', classes: 'card', [
     div(classes: 'card-head', [
       img(src: app.iconUrl, alt: '', width: 40, height: 40),
-      h3([_text('${app.name} $releaseVersion')]),
+      h3([_text('${app.name} ${app.version}')]),
     ]),
     p(classes: 'group-label', [_text('Linux (x86_64)')]),
     div(classes: 'dls', [
@@ -167,7 +167,7 @@ class Home extends StatelessComponent {
       if (app.iosUrl case final url?)
         div(classes: 'dls', [_dl(url, 'iPhone')])
       else
-        p(classes: 'cmds', [_text(iosStatus)]),
+        p(classes: 'cmds', [_text(iosStatus(app.version))]),
     ],
     p(classes: 'card-foot', [
       _ext(app.releaseUrl, 'Release notes and all files'),
@@ -181,7 +181,7 @@ class Home extends StatelessComponent {
   Component _downloads() => section(id: 'downloads', classes: 'section band', [
     div(classes: 'wrap', [
       _head(
-        'Download $releaseVersion',
+        'Downloads',
         'Free to use. Every file is listed in SHA256SUMS and has a detached gpg signature (.sig), and SHA256SUMS is signed too.',
       ),
       div(classes: 'notice', [
